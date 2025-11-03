@@ -1,0 +1,9 @@
+.ipynb_checkpoints/
+**/*.nat
+**/*.xpif
+**/*__
+**/202401081030
+**/MSG_Test_Data
+**/*.DS_Store
+**/MSG3-SEVI*
+**/*.zip

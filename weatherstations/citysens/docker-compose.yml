@@ -1,0 +1,48 @@
+version: '3.5'
+networks:
+  influxdb-proxy-net:
+    external:
+      name: influxdb_network 
+
+services:
+  telegraf_weinhof:
+    image: telegraf:latest
+    restart: always
+    environment:
+      HOST_PROC: /rootfs/proc
+      HOST_SYS: /rootfs/sys
+      HOST_ETC: /rootfs/etc
+    ports:
+      - '30020:30020'
+    volumes: 
+      - /share/influxDB-prod/wetterstation_telegraf/telegraf_weinhof.conf:/etc/telegraf/telegraf.conf:ro
+    networks:
+      - influxdb-proxy-net
+
+  telegraf_blaubeurer_str:
+    image: telegraf:latest
+    restart: always
+    environment:
+      HOST_PROC: /rootfs/proc
+      HOST_SYS: /rootfs/sys
+      HOST_ETC: /rootfs/etc
+    ports:
+      - '30021:30021'
+    volumes: 
+      - /share/influxDB-prod/wetterstation_telegraf/telegraf_blaubeurer_str.conf:/etc/telegraf/telegraf.conf:ro
+    networks:
+      - influxdb-proxy-net
+
+  telegraf_tierpark:
+    image: telegraf:latest
+    restart: always
+    environment:
+      HOST_PROC: /rootfs/proc
+      HOST_SYS: /rootfs/sys
+      HOST_ETC: /rootfs/etc
+    ports:
+      - '30022:30022'
+    volumes: 
+      - /share/influxDB-prod/wetterstation_telegraf/telegraf_tierpark.conf:/etc/telegraf/telegraf.conf:ro
+    networks:
+      - influxdb-proxy-net
